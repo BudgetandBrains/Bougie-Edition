@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import Reveal from '../components/Reveal';
 import Captcha from '../components/Captcha';
+import useFormSubmit from '../components/useFormSubmit';
+import { HoneyPot, FormError } from '../components/FormBits';
 
 export default function Consign() {
-  const [submitted, setSubmitted] = useState(false);
   const [human, setHuman] = useState(false);
+  const { status, error, handleSubmit } = useFormSubmit('New consignment submission — Bougie Edition');
 
   return (
     <>
@@ -28,8 +30,8 @@ export default function Consign() {
             </Reveal>
 
             <Reveal className="reveal-d1">
-              {!submitted ? (
-                <form onSubmit={(e) => { e.preventDefault(); if (!human) return; setSubmitted(true); }}>
+              {status !== 'success' ? (
+                <form onSubmit={(e) => handleSubmit(e, human)} noValidate={false}>
                   <div className="form-grid">
                     <div className="field"><label htmlFor="c-name">Full name</label><input id="c-name" name="name" type="text" required placeholder="Your name" /></div>
                     <div className="field"><label htmlFor="c-email">Email</label><input id="c-email" name="email" type="email" required placeholder="you@email.com" /></div>
@@ -48,11 +50,13 @@ export default function Consign() {
                     <div className="field full"><label htmlFor="c-desc">Model &amp; description</label><textarea id="c-desc" name="description" required placeholder="Model, size, colour, hardware, any flaws"></textarea></div>
                     <div className="field full"><label htmlFor="c-notes">Anything else we should know?</label><textarea id="c-notes" name="notes" placeholder="Optional"></textarea></div>
                   </div>
+                  <HoneyPot />
                   <Captcha onVerify={setHuman} />
                   <div className="form-actions">
-                    <button className="btn btn-gold" type="submit" disabled={!human} style={{ border: 'none' }}><span>Submit for review</span></button>
+                    <button className="btn btn-gold" type="submit" disabled={!human || status === 'sending'} style={{ border: 'none' }}><span>{status === 'sending' ? 'Sending…' : 'Submit for review'}</span></button>
                     <p className="form-note">Photos aren't uploaded here — once submitted, we'll email you with a secure link to share them.</p>
                   </div>
+                  <FormError message={error} />
                 </form>
               ) : (
                 <div className="form-success show">
