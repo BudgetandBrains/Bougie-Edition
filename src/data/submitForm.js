@@ -4,7 +4,7 @@ import { FORM_ENDPOINT, CONTACT_EMAIL } from './siteConfig';
 // opened), false if nothing is configured. The UI shows its thank-you either way
 // so the visitor is never blocked.
 export async function submitForm(kind, data) {
-  const payload = { _subject: `Bougie Edition — ${kind}`, formType: kind, ...data };
+  const payload = { _subject: `Bougie Edition — ${kind}`, _template: 'table', formType: kind, ...data };
 
   if (FORM_ENDPOINT) {
     try {
@@ -13,7 +13,11 @@ export async function submitForm(kind, data) {
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      return res.ok;
+      // FormSubmit can answer 200 with success "false" (e.g. not yet activated).
+      const result = await res.json();
+      if (res.ok && String(result.success) === 'true') return true;
+      console.warn('Bougie form: not delivered —', result.message);
+      /* fall through to the email fallback */
     } catch (err) {
       console.warn('Bougie form: endpoint unreachable —', err);
       /* fall through to the email fallback */

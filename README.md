@@ -103,10 +103,9 @@ Leave `IMAGE_ROOT = ''` to stay on option A.
 
 A few things are config, not code:
 
-- **`FORM_ENDPOINT`** — where the Consign / Sourcing / Consultation forms deliver. Create a free
-  form at [formspree.io](https://formspree.io) and paste its endpoint (e.g.
-  `https://formspree.io/f/abcdwxyz`). **Until this is set, forms show a thank-you but nothing is
-  emailed.** `CONTACT_EMAIL` is an optional fallback that opens the visitor's mail app instead.
+- **`FORM_ENDPOINT`** — where the Consign / Sourcing / Consultation forms deliver: FormSubmit, which emails
+  `contact@bougieedition.com` (activate once from the email it sends there). `CONTACT_EMAIL` is the
+  fallback that opens the visitor's mail app if delivery fails.
 - **`INSTAGRAM_URL` / `WHATSAPP_URL`** — footer social links. Blank points them at the contact
   page instead of a dead link.
 

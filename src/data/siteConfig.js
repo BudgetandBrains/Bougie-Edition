@@ -2,17 +2,14 @@
 // Fill these in to make the contact / enquiry forms deliver and to wire up the
 // social links. Everything works without a backend.
 
-// Where form submissions (Consign, Sourcing, Consultation, product enquiries)
-// are sent. Easiest option: a free Formspree form — create one at
-// https://formspree.io, then paste its endpoint here, e.g.
-//   'https://formspree.io/f/abcdwxyz'
-// Until this is set, forms fall back to CONTACT_EMAIL (below); if neither is
-// set the form still shows a thank-you but nothing is delivered.
-export const FORM_ENDPOINT = '';
+// Where form submissions (Consign, Sourcing, Consultation) are sent.
+// FormSubmit (https://formsubmit.co) emails each one to the address in the URL.
+// The address has to be activated once, from the email FormSubmit sends to it.
+export const FORM_ENDPOINT = 'https://formsubmit.co/ajax/contact@bougieedition.com';
 
-// Fallback: if FORM_ENDPOINT is empty, submitting opens the visitor's email app
-// pre-filled to this address. Leave blank to disable the fallback.
-export const CONTACT_EMAIL = '';
+// Fallback: if delivery fails, submitting opens the visitor's email app
+// pre-filled to this address.
+export const CONTACT_EMAIL = 'contact@bougieedition.com';
 
 // Footer social links. Leave blank to point the link at the contact page instead
 // of a dead "#".
